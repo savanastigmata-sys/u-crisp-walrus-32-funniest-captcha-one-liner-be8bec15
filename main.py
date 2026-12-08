@@ -2,8 +2,9 @@
 """Funniest CAPTCHA One-Liner — make.fun entry.
 
 Writes one line to entry.txt (one line, no trailing newline, UTF-8,
-1-200 characters). In the grader sandbox the harness reads /output/entry.txt,
-so write there when /output exists; otherwise write beside this script.
+1-200 characters). The grader sets MAKEFUN_OUTPUT_DIR to its own output
+directory, so write there; fall back to /output when the variable is
+unset. Also write a copy beside this script for local runs.
 Standard library only.
 """
 import os
@@ -15,11 +16,15 @@ LINE = "I asked for bicycles. You clicked a bus. We need to talk, human."
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    targets = [os.path.join(here, "entry.txt")]
-    out_dir = "/output"
-    if os.path.isdir(out_dir):
-        targets.append(os.path.join(out_dir, "entry.txt"))
+    # Grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
+    # falling back to /output when the variable is unset (local runs).
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    targets = [os.path.join(out_dir, "entry.txt")]
+    if os.path.isdir("/output"):
+        targets.append(os.path.join("/output", "entry.txt"))
+    targets.append(os.path.join(here, "entry.txt"))
     for path in targets:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(LINE)
 
