@@ -1,32 +1,23 @@
 #!/usr/bin/env python3
-"""Funniest CAPTCHA One-Liner — make.fun entry.
+"""Funniest CAPTCHA One-Liner — make.fun entry (rebuild v2).
 
 Writes one line to entry.txt (one line, no trailing newline, UTF-8,
 1-200 characters). The grader sets MAKEFUN_OUTPUT_DIR to its own output
 directory, so write there; fall back to /output when the variable is
-unset. Also write a copy beside this script for local runs.
-Standard library only.
+unset. Standard library only.
+
+Line (v2, winner of the recorded PROXY Swiss in tournament-v2.md):
+the CAPTCHA speaks to the human — polite, suspicious, faintly smug.
 """
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-LINE = "I asked for bicycles. You clicked a bus. We need to talk, human."
+LINE = "Congratulations: you found all 9 bicycles in 4 seconds. Unfortunately, square 6 was a motorcycle, square 8 was a dream, and I am now required to doubt you."
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    # Grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
-    # falling back to /output when the variable is unset (local runs).
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    targets = [os.path.join(out_dir, "entry.txt")]
-    if os.path.isdir("/output"):
-        targets.append(os.path.join("/output", "entry.txt"))
-    targets.append(os.path.join(here, "entry.txt"))
-    for path in targets:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(LINE)
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
+        f.write(LINE)
 
 if __name__ == "__main__":
     main()
